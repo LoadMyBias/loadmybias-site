@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Load My Bias — Papelaria Fanmade</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#FFFAFB;
+      --card:#fff;
+      --primary-roxo:#D8B7F0; /* roxo pastel */
+      --accent-rosa:#F7D6E8;
+      --accent-azul:#D6ECFF;
+      --accent-verde:#C9F0D9;
+      --muted:#9B9B9B;
+      --glass:rgba(255,255,255,0.6);
+      --radius:16px;
+      --shadow:0 6px 18px rgba(21,21,21,0.06);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,"Helvetica Neue",Arial;color:#222;background:linear-gradient(180deg,var(--bg),#FEFBFF);}
+    a{color:inherit;text-decoration:none}
+    header{display:flex;align-items:center;justify-content:space-between;padding:20px 28px}
+    .brand{display:flex;gap:14px;align-items:center}
+    .logo{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--primary-roxo),var(--accent-rosa));display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow)}
+    .logo h1{margin:0;font-family:Playfair Display,serif;color:white;font-size:20px}
+    nav{display:flex;gap:14px;align-items:center}
+    nav a{padding:8px 12px;border-radius:12px;font-weight:600}
+    nav a.cta{background:var(--primary-roxo);color:white}
+
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:36px;padding:30px 28px;align-items:center}
+    .hero .copy h2{font-family:Playfair Display,serif;font-size:36px;margin:0 0 12px}
+    .hero .copy p{margin:0 0 18px;color:var(--muted);max-width:60ch}
+    .hero .actions{display:flex;gap:12px}
+    .button{padding:12px 16px;border-radius:12px;font-weight:600;border:0;cursor:pointer}
+    .btn-primary{background:var(--primary-roxo);color:white}
+    .btn-outline{background:transparent;border:1px solid rgba(0,0,0,0.06)}
+
+    /* product grid */
+    .catalog{padding:20px 28px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
+    .card{background:var(--card);border-radius:14px;padding:12px;box-shadow:var(--shadow);display:flex;flex-direction:column}
+    .card img{width:100%;height:180px;object-fit:cover;border-radius:10px;margin-bottom:10px}
+    .card h4{margin:0 0 6px;font-family:Playfair Display,serif}
+    .price{font-weight:700;margin-top:auto}
+
+    /* mini cart */
+    .cart-btn{position:fixed;right:22px;bottom:22px;background:linear-gradient(135deg,var(--accent-azul),var(--primary-roxo));padding:12px;border-radius:14px;box-shadow:var(--shadow);display:flex;align-items:center;gap:10px}
+
+    footer{padding:28px;color:var(--muted);display:flex;justify-content:space-between;align-items:center}
+
+    /* product modal */
+    .modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(12,12,12,0.4);z-index:60}
+    .modal.open{display:flex}
+    .modal .box{background:white;width:min(920px,96%);border-radius:16px;padding:18px;display:grid;grid-template-columns:360px 1fr;gap:18px}
+    .qty{display:flex;gap:8px;align-items:center}
+
+    /* responsive */
+    @media(max-width:920px){.hero{grid-template-columns:1fr;}.hero .copy h2{font-size:28px} .hero .copy p{max-width:100%}}
+    @media(max-width:560px){nav{display:none}}
+
+    /* subtle aesthetic ornaments */
+    .badge{background:linear-gradient(90deg,var(--accent-rosa),var(--accent-azul));padding:6px 10px;border-radius:999px;font-weight:600}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo"><h1>LMB</h1></div>
+      <div>
+        <div style="font-weight:700">Load My Bias</div>
+        <div style="font-size:13px;color:var(--muted)">papelaria fanmade • figurinhas & photobooks</div>
+      </div>
+    </div>
+    <nav>
+      <a href="#produtos">Produtos</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#contato">Contato</a>
+      <a class="cta" href="#">Comprar</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="copy">
+      <span class="badge">Aesthetic Lolita • Tons pastéis</span>
+      <h2>Load My Bias — papelaria fã feita com amor</h2>
+      <p>Figurinhas personalizadas, Toploaders, calendário BTS com datas importantes, polaroids e photocards fanmade. Cada peça é feita à mão com cuidado — estilo pastel, elegante e romântico.</p>
+      <div class="actions">
+        <button class="button btn-primary" onclick="scrollToSection('produtos')">Ver produtos</button>
+        <button class="button btn-outline" onclick="openInstagram()">Instagram @loadmybias</button>
+      </div>
+
+      <div style="margin-top:14px;color:var(--muted);font-size:14px">Pedidos pelo WhatsApp, envio nacional. Clique no carrinho para montar seu pedido.</div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center">
+      <div style="width:100%;background:linear-gradient(180deg,var(--primary-roxo),var(--accent-azul));border-radius:16px;padding:18px;color:white;box-shadow:var(--shadow);text-align:center">
+        <h3 style="margin:0;font-family:Playfair Display">Lançamento</h3>
+        <div style="font-size:14px">Calendário BTS — datas importantes marcadas ✨</div>
+      </div>
+      <div style="width:100%;display:grid;grid-template-columns:1fr 1fr;gap:8px">
+        <div style="background:var(--card);padding:10px;border-radius:12px;box-shadow:var(--shadow);width:100%">Toploaders personalizados</div>
+        <div style="background:var(--card);padding:10px;border-radius:12px;box-shadow:var(--shadow);width:100%">Figurinhas em pacotes</div>
+      </div>
+    </div>
+  </section>
+
+  <main id="produtos" class="catalog">
+    <h3 style="margin:6px 0 14px;font-family:Playfair Display">Produtos</h3>
+    <div class="grid" id="productGrid">
+      <!-- product cards inserted by JS -->
+    </div>
+  </main>
+
+  <div class="cart-btn" id="cartBtn" onclick="openCart()">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M3 3h2l.4 2M7 13h10l4-8H5.4" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="10" cy="20" r="1" fill="#fff"></circle><circle cx="18" cy="20" r="1" fill="#fff"></circle></svg>
+    <div style="font-weight:700">Carrinho</div>
+    <div id="cartCount" style="background:white;color:#222;padding:6px 8px;border-radius:999px;font-weight:700">0</div>
+  </div>
+
+  <div id="modal" class="modal" onclick="closeModal(event)">
+    <div class="box" onclick="event.stopPropagation()">
+      <div id="modalImg" style="border-radius:12px;overflow:hidden;background:linear-gradient(180deg,var(--accent-azul),var(--accent-rosa));display:flex;align-items:center;justify-content:center"> <img id="mimg" src="" alt="" style="width:100%;height:100%;object-fit:cover"> </div>
+      <div>
+        <h3 id="mtitle"></h3>
+        <div id="mdesc" style="color:var(--muted);margin:8px 0"></div>
+        <div style="font-weight:700;margin:12px 0" id="mprice"></div>
+        <div style="display:flex;gap:8px;align-items:center;margin-bottom:12px">
+          <label>Quantidade</label>
+          <div class="qty">
+            <button class="button" onclick="changeQty(-1)">-</button>
+            <div id="qtyVal" style="min-width:28px;text-align:center">1</div>
+            <button class="button" onclick="changeQty(1)">+</button>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px">
+          <button class="button btn-primary" onclick="addToCartFromModal()">Adicionar ao carrinho</button>
+          <button class="button" onclick="buyNow()">Comprar pelo WhatsApp</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer id="contato">
+    <div>
+      <div style="font-weight:700">Load My Bias</div>
+      <div style="font-size:13px;color:var(--muted)">Siga: @loadmybias — Instagram • Twitter • TikTok</div>
+      <div style="margin-top:8px;font-size:13px">Pedidos pelo WhatsApp: <a href="#" id="waLink">(clicar para abrir)</a></div>
+    </div>
+    <div style="text-align:right">
+      <div style="font-weight:700">Tons</div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px">
+        <div style="width:28px;height:28px;background:var(--primary-roxo);border-radius:6px"></div>
+        <div style="width:28px;height:28px;background:var(--accent-rosa);border-radius:6px"></div>
+        <div style="width:28px;height:28px;background:var(--accent-azul);border-radius:6px"></div>
+        <div style="width:28px;height:28px;background:var(--accent-verde);border-radius:6px"></div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // sample products
+    const PRODUCTS = [
+      {id:'sticker-pack',title:'Pacote de Figurinhas - 10 unidades',price:12.00,desc:'Figurinhas personalizadas em papel couchê 120g.',img:'https://images.unsplash.com/photo-1545239351-1141bd82e8a6?auto=format&fit=crop&w=800&q=60'},
+      {id:'toploader-custom',title:'Toploader Personalizado',price:8.50,desc:'Toploader com design exclusivo e proteção reforçada.',img:'https://images.unsplash.com/photo-1555529771-4a6a42f3f3b2?auto=format&fit=crop&w=800&q=60'},
+      {id:'bts-calendar',title:'Calendário BTS (datas marcadas)',price:22.00,desc:'Calendário A4 com as datas mais importantes do grupo.',img:'https://images.unsplash.com/photo-1544161515-4ab8b9c6e120?auto=format&fit=crop&w=800&q=60'},
+      {id:'polaroid',title:'Polaroid Fanmade',price:6.00,desc:'Polaroid impressa em papel fotográfico 10x15cm.',img:'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=800&q=60'},
+      {id:'photocard',title:'Photocard Fanmade',price:4.00,desc:'Photocard estilo idol 6x9cm, acabamento brilhante.',img:'https://images.unsplash.com/photo-1526178619305-2f3dfefb88c8?auto=format&fit=crop&w=800&q=60'},
+      {id:'keychain-coming',title:'Chaveiro (em breve)',price:10.00,desc:'Modelo em metal e acrílico — em breve na loja!',img:'https://images.unsplash.com/photo-1602524811796-6ddb3b15e9f5?auto=format&fit=crop&w=800&q=60'}
+    ];
+
+    // render products
+    const grid = document.getElementById('productGrid');
+    PRODUCTS.forEach(p=>{
+      const card = document.createElement('div');card.className='card';
+      card.innerHTML = `\
+        <img src="${p.img}" alt="${p.title}">\
+        <h4>${p.title}</h4>\
+        <div style=\"color:var(--muted);font-size:13px;min-height:36px\">${p.desc}</div>\
+        <div style=\"display:flex;justify-content:space-between;align-items:center;margin-top:10px\">\
+          <div class=\"price\">R$ ${p.price.toFixed(2)}</div>\
+          <div style=\"display:flex;gap:8px\">\
+            <button class=\"button\" onclick=\"openModal('${p.id}')\">Ver</button>\
+          </div>\
+        </div>`;
+      grid.appendChild(card);
+    });
+
+    // modal logic
+    let currentProduct = null;
+    let qty = 1;
+    function openModal(id){
+      currentProduct = PRODUCTS.find(x=>x.id===id);
+      qty = 1;
+      document.getElementById('mimg').src = currentProduct.img;
+      document.getElementById('mtitle').innerText = currentProduct.title;
+      document.getElementById('mdesc').innerText = currentProduct.desc;
+      document.getElementById('mprice').innerText = 'R$ '+currentProduct.price.toFixed(2);
+      document.getElementById('qtyVal').innerText = qty;
+      document.getElementById('modal').classList.add('open');
+    }
+    function closeModal(e){ if(e)document.getElementById('modal').classList.remove('open'); }
+    function changeQty(v){ qty = Math.max(1, qty+v); document.getElementById('qtyVal').innerText = qty }
+
+    // cart (localStorage)
+    function getCart(){ return JSON.parse(localStorage.getItem('lmb_cart')||'[]') }
+    function setCart(c){ localStorage.setItem('lmb_cart', JSON.stringify(c)); updateCartUI() }
+    function addToCartFromModal(){
+      const c = getCart();
+      const exists = c.find(x=>x.id===currentProduct.id);
+      if(exists) exists.qty += qty; else c.push({id:currentProduct.id,qty,price:currentProduct.price,title:currentProduct.title});
+      setCart(c); closeModal();
+    }
+    function updateCartUI(){ const c = getCart(); const total = c.reduce((s,i)=>s+i.qty,0); document.getElementById('cartCount').innerText = total }
+    function openCart(){ const c = getCart(); if(c.length===0){ alert('Seu carrinho está vazio — adicione produtos e então clique em \"Comprar pelo WhatsApp\"') ; return }
+      // build message
+      let msg = 'Olá! Gostaria de fazer um pedido:%0A'; let total = 0;
+      c.forEach(i=>{ msg += `- ${i.title} x${i.qty} (R$ ${ (i.price*i.qty).toFixed(2) })%0A`; total += i.price*i.qty });
+      msg += `%0ATotal: R$ ${total.toFixed(2)}%0A`; msg += '%0ANome:%20%0ATamanho/Personalização:%20%0AEndereço:%20%0AObservações:%20';
+      const wa = `https://wa.me/559999999999?text=${msg}`; // <-- substituir número pelo número real da loja
+      window.open(wa,'_blank');
+    }
+    function buyNow(){ // buy single product from modal
+      const p = currentProduct; const msg = `Olá! Quero  ${p.title} - Quantidade: ${qty} -- Obs:`;
+      const wa = `https://wa.me/559999999999?text=${encodeURIComponent(msg)}`;
+      window.open(wa,'_blank');
+    }
+
+    function openInstagram(){ window.open('https://instagram.com/loadmybias','_blank') }
+    function scrollToSection(id){ document.getElementById(id).scrollIntoView({behavior:'smooth'}) }
+
+    // initial
+    updateCartUI();
+
+    // small UX: when user clicks external wa link in footer
+    document.getElementById('waLink').addEventListener('click',function(e){ e.preventDefault(); const wa='https://wa.me/559999999999?text=Ol%C3%A1%20Load%20My%20Bias!%20Gostaria%20de%20fazer%20um%20pedido.'; window.open(wa,'_blank') })
+  </script>
+</body>
+</html>
